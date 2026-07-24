@@ -1,0 +1,205 @@
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+#panel {
+  width: 100%;
+  height: 100vh;
+  background: rgba(20, 20, 26, 0.82);
+  color: #f0f0f2;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  -webkit-app-region: drag;
+}
+
+#drag-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+#status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #666;
+}
+#status-dot.live { background: #3ddc84; }
+
+#mic-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.label {
+  font-size: 11px;
+  opacity: 0.7;
+  width: 30px;
+}
+
+#mic-meter {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#mic-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3ddc84, #ffd23d, #ff5d5d);
+  transition: width 60ms linear;
+}
+
+#setup {
+  -webkit-app-region: no-drag;
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+#setup summary {
+  cursor: pointer;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+#setup textarea {
+  width: 100%;
+  height: 50px;
+  resize: vertical;
+  margin-bottom: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #f0f0f2;
+  font-size: 11px;
+  padding: 4px 6px;
+}
+#setup button {
+  width: 100%;
+  margin-bottom: 4px;
+}
+#setup-saved-hint {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+#advanced-settings {
+  -webkit-app-region: no-drag;
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+#advanced-settings summary {
+  cursor: pointer;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+.field-label {
+  display: block;
+  font-size: 10px;
+  opacity: 0.6;
+  margin: 6px 0 2px;
+}
+#advanced-settings input[type="text"] {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #f0f0f2;
+  font-size: 11px;
+  padding: 4px 6px;
+}
+#advanced-settings input[type="range"] {
+  width: 100%;
+}
+#advanced-settings button {
+  width: 100%;
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+#advanced-saved-hint {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  -webkit-app-region: no-drag;
+}
+
+button {
+  flex: 1;
+  font-size: 11px;
+  padding: 6px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f0f0f2;
+  cursor: pointer;
+}
+button:hover { background: rgba(255, 255, 255, 0.14); }
+button.active { background: #3ddc84; color: #0a0a0a; border-color: #3ddc84; }
+
+.section-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+  margin: 6px 0 4px;
+}
+
+#latency-badge {
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+#latency-badge.over-budget { color: #ff8a65; }
+#latency-badge.under-budget { color: #3ddc84; }
+
+.scroll-box {
+  flex: 1;
+  min-height: 60px;
+  max-height: 30%;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.4;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  padding: 6px 8px;
+  -webkit-app-region: no-drag;
+  white-space: pre-wrap;
+}
+
+#coach-answer {
+  max-height: none;
+}
+
+#hint {
+  font-size: 9px;
+  opacity: 0.5;
+  margin-top: 6px;
+  line-height: 1.3;
+}

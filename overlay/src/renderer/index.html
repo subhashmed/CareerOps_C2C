@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Parakeet Overlay</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="panel">
+    <div id="drag-bar">
+      <span id="status-dot"></span>
+      <span class="title">Parakeet — mock interview coach</span>
+    </div>
+
+    <div id="mic-row">
+      <span class="label">Mic</span>
+      <div id="mic-meter"><div id="mic-meter-fill"></div></div>
+    </div>
+
+    <details id="setup">
+      <summary>Setup: resume &amp; target role</summary>
+      <textarea id="resume-input" placeholder="Paste your resume text..."></textarea>
+      <textarea id="jd-input" placeholder="Paste the target job description..."></textarea>
+      <button id="save-setup">Save</button>
+      <span id="setup-saved-hint"></span>
+    </details>
+
+    <details id="advanced-settings">
+      <summary>Advanced settings</summary>
+      <label class="field-label" for="opacity-slider">Opacity</label>
+      <input type="range" id="opacity-slider" min="0.2" max="1" step="0.05" value="1" />
+      <label class="field-label" for="whisper-bin-input">whisper.cpp stream binary path</label>
+      <input type="text" id="whisper-bin-input" placeholder="/path/to/whisper.cpp/build/bin/stream" />
+      <label class="field-label" for="whisper-model-input">whisper.cpp model path</label>
+      <input type="text" id="whisper-model-input" placeholder="/path/to/ggml-base.en.bin" />
+      <label class="field-label" for="backend-url-input">Deep-agent backend URL</label>
+      <input type="text" id="backend-url-input" placeholder="http://127.0.0.1:2024" />
+      <button id="save-advanced">Save</button>
+      <span id="advanced-saved-hint"></span>
+    </details>
+
+    <div class="controls">
+      <button id="stt-toggle">Start listening</button>
+      <button id="ask-coach">Get coaching</button>
+      <button id="reset">Reset session</button>
+    </div>
+
+    <div class="section-label">Live transcript</div>
+    <div id="transcript" class="scroll-box"></div>
+
+    <div class="section-label">Coach <span id="latency-badge"></span></div>
+    <div id="coach-answer" class="scroll-box"></div>
+
+    <div id="hint">
+      Hotkey: show/hide overlay · Click-through hotkey toggles pass-through clicks.
+      Practice-only — not for use during a live/graded interview.
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

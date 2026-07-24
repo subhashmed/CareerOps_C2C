@@ -1,0 +1,45 @@
+{
+  "name": "parakeet-overlay",
+  "version": "0.1.0",
+  "description": "Transparent always-on-top overlay for the Parakeet mock-interview coach",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "@langchain/langgraph-sdk": "^0.0.60",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.parakeet.overlay",
+    "productName": "Parakeet",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "!src/**/*.md"
+    ],
+    "extraResources": [],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": ["dmg", "zip"],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "win": {
+      "target": ["nsis"]
+    },
+    "linux": {
+      "target": ["AppImage"]
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}
